@@ -1,4 +1,12 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const announcementBanner = document.querySelector(".announcement-banner");
+  if (announcementBanner) {
+    const endDate = new Date(`${announcementBanner.dataset.endDate}T23:59:59.999`);
+    if (Date.now() > endDate.getTime()) {
+      announcementBanner.remove();
+    }
+  }
+
   // DOM elements
   const activitiesList = document.getElementById("activities-list");
   const messageDiv = document.getElementById("message");
